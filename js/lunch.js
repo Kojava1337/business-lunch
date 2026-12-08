@@ -11,6 +11,7 @@ dishes.forEach((dish) => {
 
     card.classList.add("dish-card");
     card.dataset.dish = dish.keyword;
+    card.dataset.kind = dish.kind;
 
     card.innerHTML = `
         <img src="${dish.image}" alt="${dish.alt}">
@@ -102,4 +103,29 @@ orderForm.addEventListener("reset", () => {
     emptyOrder.hidden = false;
     orderItems.hidden = true;
     updateTotalPrice();
+});
+
+document.querySelectorAll(".dish-filters").forEach((filters) => {
+    const section = filters.closest("section");
+    const buttons = filters.querySelectorAll("button");
+
+    buttons.forEach((button) => {
+        button.setAttribute("aria-pressed", "false");
+
+        button.addEventListener("click", () => {
+            const shouldActivate = !button.classList.contains("active");
+
+            buttons.forEach((item) => {
+                const isSelected = item === button && shouldActivate;
+
+                item.classList.toggle("active", isSelected);
+                item.setAttribute("aria-pressed", String(isSelected));
+            });
+
+            section.querySelectorAll(".dish-card").forEach((card) => {
+                card.hidden = shouldActivate
+                    && card.dataset.kind !== button.dataset.kind;
+            });
+        });
+    });
 });
