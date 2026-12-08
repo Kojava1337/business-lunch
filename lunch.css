@@ -1,3 +1,30 @@
+.dish-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.dish-filters button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 10px;
+    background-color: transparent;
+    color: green;
+    font: inherit;
+    cursor: pointer;
+}
+
+.dish-filters button:hover,
+.dish-filters button.active {
+    background-color: #d9e8d4;
+}
+
+.dish-filters button:focus-visible {
+    outline: 2px solid green;
+    outline-offset: 2px;
+}
+
 .dish-grid {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
