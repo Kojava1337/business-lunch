@@ -42,11 +42,29 @@
                 </div>
                 <div class="dish-grid"></div>
             </section>
+            <section id="salads">
+                <h2>Выберите салат или стартер</h2>
+                <div class="dish-filters">
+                    <button type="button" data-kind="fish">Рыбный</button>
+                    <button type="button" data-kind="meat">Мясной</button>
+                    <button type="button" data-kind="veg">Вегетарианский</button>
+                </div>
+                <div class="dish-grid"></div>
+            </section>
             <section id="drinks">
                 <h2>Выберите напиток</h2>
                 <div class="dish-filters">
                     <button type="button" data-kind="cold">Холодный</button>
                     <button type="button" data-kind="hot">Горячий</button>
+                </div>
+                <div class="dish-grid"></div>
+            </section>
+            <section id="desserts">
+                <h2>Выберите десерт</h2>
+                <div class="dish-filters">
+                    <button type="button" data-kind="small">Маленькая порция</button>
+                    <button type="button" data-kind="medium">Средняя порция</button>
+                    <button type="button" data-kind="large">Большая порция</button>
                 </div>
                 <div class="dish-grid"></div>
             </section>
@@ -69,8 +87,16 @@
                             <span id="selected-main-course">Блюдо не выбрано</span>
                         </p>
                         <p>
+                            <strong>Салат или стартер</strong><br>
+                            <span id="selected-salad">Блюдо не выбрано</span>
+                        </p>
+                        <p>
                             <strong>Напиток</strong><br>
                             <span id="selected-drink">Напиток не выбран</span>
+                        </p>
+                        <p>
+                            <strong>Десерт</strong><br>
+                            <span id="selected-dessert">Блюдо не выбрано</span>
                         </p>
                         <p>
                             <strong>Стоимость заказа</strong><br>
@@ -80,7 +106,9 @@
 
                     <input type="hidden" id="soup" name="soup">
                     <input type="hidden" id="main_course" name="main_course">
+                    <input type="hidden" id="salad" name="salad">
                     <input type="hidden" id="drink" name="drink">
+                    <input type="hidden" id="dessert" name="dessert">
 
                     <label for="order_comment">Комментарий к заказу</label>
                     <textarea id="order_comment" name="comment" rows="4"></textarea>

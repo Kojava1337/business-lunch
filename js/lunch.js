@@ -1,7 +1,9 @@
 const dishGrids = {
     soup: document.querySelector("#soups .dish-grid"),
     main_course: document.querySelector("#main-courses .dish-grid"),
-    drink: document.querySelector("#drinks .dish-grid")
+    salad: document.querySelector("#salads .dish-grid"),
+    drink: document.querySelector("#drinks .dish-grid"),
+    dessert: document.querySelector("#desserts .dish-grid")
 };
 
 dishes.sort((a, b) => a.name.localeCompare(b.name, "ru"));
@@ -27,13 +29,17 @@ dishes.forEach((dish) => {
 const selectedDishes = {
     soup: null,
     main_course: null,
-    drink: null
+    salad: null,
+    drink: null,
+    dessert: null
 };
 
 const orderLabels = {
     soup: document.querySelector("#selected-soup"),
     main_course: document.querySelector("#selected-main-course"),
-    drink: document.querySelector("#selected-drink")
+    salad: document.querySelector("#selected-salad"),
+    drink: document.querySelector("#selected-drink"),
+    dessert: document.querySelector("#selected-dessert")
 };
 
 const emptyOrder = document.querySelector("#empty-order");
